@@ -1,14 +1,14 @@
-import { StyleSheet, Text, View, TextInput, Button, FlatList } from 'react-native'; // FlatList eklendi
+import { StyleSheet, Text, View, TextInput, Button, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
-import TodoItem from './components/TodoItem'; // Yeni bileşen import edildi
+import TodoItem from './components/TodoItem';
 
 export default function App() {
-  // --- State (Bölüm 2) ---
+  // --- State ---
   const [enteredTaskText, setEnteredTaskText] = useState('');
   const [tasks, setTasks] = useState([]);
 
-  // --- Handler Fonksiyonları (Bölüm 2) ---
+  // --- Handler Fonksiyonları ---
   function taskInputHandler(enteredText) {
     setEnteredTaskText(enteredText);
   }
@@ -24,14 +24,21 @@ export default function App() {
     setEnteredTaskText('');
   }
 
+  // YENİ - Bölüm 4: Silme fonksiyonu
+  function deleteTaskHandler(id) {
+    setTasks((currentTasks) => {
+      return currentTasks.filter((task) => task.id !== id); //
+    });
+  }
+
   // --- JSX (Görünüm) ---
   return (
     <SafeAreaView style={styles.appContainer}>
       <View style={styles.contentContainer}>
-        {/* Başlık (Bölüm 1) */}
+        {/* Başlık */}
         <Text style={styles.title}>My Todo List</Text>
 
-        {/* Girdi Alanı (Bölüm 2) */}
+        {/* Girdi Alanı */}
         <View style={styles.inputContainer}>
           <TextInput
             style={styles.textInput}
@@ -42,11 +49,18 @@ export default function App() {
           <Button title="Add" onPress={addTaskHandler} />
         </View>
 
-        {/* Liste Alanı (Bölüm 3) */}
+        {/* Liste Alanı */}
         <View style={styles.listContainer}>
           <FlatList
             data={tasks}
-            renderItem={({ item }) => <TodoItem text={item.text} />}
+            // GÜNCELLENDİ - Bölüm 4: id ve onDelete prop'ları eklendi
+            renderItem={({ item }) => (
+              <TodoItem
+                text={item.text}
+                id={item.id} //
+                onDelete={deleteTaskHandler} //
+              />
+            )}
             keyExtractor={(item) => item.id}
             ListEmptyComponent={<Text style={styles.emptyText}>No tasks yet. Add one!</Text>}
           />
@@ -58,7 +72,6 @@ export default function App() {
 
 // --- Stiller ---
 const styles = StyleSheet.create({
-  // Bölüm 1 Stilleri
   appContainer: {
     flex: 1,
     backgroundColor: '#f0f2f5',
@@ -74,7 +87,6 @@ const styles = StyleSheet.create({
     marginBottom: 20,
     textAlign: 'center',
   },
-  // Bölüm 2 Stilleri
   inputContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -93,9 +105,8 @@ const styles = StyleSheet.create({
     marginRight: 10,
     fontSize: 16,
   },
-  // Bölüm 3 Stilleri
   listContainer: {
-    flex: 5, // Listeye daha çok yer ayır
+    flex: 5,
   },
   emptyText: {
     textAlign: 'center',
