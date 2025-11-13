@@ -1,6 +1,7 @@
-import { StyleSheet, Text, View, TextInput, Button } from 'react-native';
+import { StyleSheet, Text, View, TextInput, Button, FlatList } from 'react-native'; // FlatList eklendi
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
+import TodoItem from './components/TodoItem'; // Yeni bileşen import edildi
 
 export default function App() {
   // --- State (Bölüm 2) ---
@@ -41,7 +42,15 @@ export default function App() {
           <Button title="Add" onPress={addTaskHandler} />
         </View>
 
-        {/* List area will go here (Bölüm 3'te eklenecek) */}
+        {/* Liste Alanı (Bölüm 3) */}
+        <View style={styles.listContainer}>
+          <FlatList
+            data={tasks}
+            renderItem={({ item }) => <TodoItem text={item.text} />}
+            keyExtractor={(item) => item.id}
+            ListEmptyComponent={<Text style={styles.emptyText}>No tasks yet. Add one!</Text>}
+          />
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -83,5 +92,15 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     marginRight: 10,
     fontSize: 16,
+  },
+  // Bölüm 3 Stilleri
+  listContainer: {
+    flex: 5, // Listeye daha çok yer ayır
+  },
+  emptyText: {
+    textAlign: 'center',
+    marginTop: 20,
+    fontSize: 16,
+    color: '#888',
   },
 });
