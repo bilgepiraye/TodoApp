@@ -1,12 +1,12 @@
-import { StyleSheet, Text, View, Pressable } from 'react-native';
+import { StyleSheet, Text, View, Pressable } from 'react-native'; // Bölüm 4
 
-export default function TodoItem({ text, id, onDelete }) {
+export default function TodoItem({ text, id, onDelete }) { // Bölüm 4
   return (
-    <Pressable
-      onPress={() => onDelete(id)}
+    <Pressable // Bölüm 4
+      onPress={() => onDelete(id)} // Bölüm 4
       style={({ pressed }) => [
         styles.taskItem,
-        pressed && styles.pressedItem,
+        pressed && styles.pressedItem, // Bölüm 4
       ]}
     >
       <Text style={styles.taskText}>{text}</Text>
@@ -15,6 +15,7 @@ export default function TodoItem({ text, id, onDelete }) {
 }
 
 const styles = StyleSheet.create({
+  // Bölüm 3 Stilleri
   taskItem: {
     marginVertical: 5,
     backgroundColor: 'white',
@@ -29,6 +30,7 @@ const styles = StyleSheet.create({
   taskText: {
     fontSize: 16,
   },
+  // Bölüm 4 Stili
   pressedItem: {
     opacity: 0.5,
     backgroundColor: '#dddddd',
